@@ -1,0 +1,14 @@
+CURATED OTTAWA — GITHUB PAGES DEPLOYMENT CHECKLIST
+
+[ ] Create a GitHub repository (e.g. curated-ottawa) and upload ALL files, including the hidden
+    .github folder (.github/workflows/pages.yml). Keep the folder structure intact.
+[ ] Settings > Pages > Build and deployment > Source: choose "GitHub Actions".
+[ ] Settings > Secrets and variables > Actions > New repository secret. Add:
+      OPENWEBNINJA_API_KEY   (required for events)
+      TICKETMASTER_API_KEY   (recommended: the only source of ticket prices)
+      EVENTBRITE_TOKEN + EVENTBRITE_ORG_ID   (optional)
+      CITY_OF_OTTAWA_EVENTS_URL              (optional)
+[ ] Actions tab > "Build events and deploy to GitHub Pages" > Run workflow (or push to main).
+[ ] Wait for both jobs (build, deploy) to turn green, then open the Pages URL shown in the deploy job.
+[ ] Check https://<you>.github.io/<repo>/events.json lists events.
+[ ] Click a few event cards and confirm they open each event's real URL.
