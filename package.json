@@ -2,7 +2,7 @@
   "name": "curated-ottawa",
   "version": "1.0.0",
   "private": true,
-  "description": "Curated Ottawa events website for GitHub Pages; events come from Ticketmaster and OpenWeb Ninja via a scheduled GitHub Action",
+  "description": "Curated Ottawa events website for GitHub Pages; events come from OpenWeb Ninja via a scheduled GitHub Action",
   "type": "module",
   "engines": {
     "node": ">=18"
