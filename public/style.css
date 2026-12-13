@@ -1803,6 +1803,25 @@ a.event-card {
   }
 }
 
+/* ---------- Keyboard focus ---------- */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 4px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ==========================================================
    FIX: EXPLORE PAGE SEARCH BAR
    ========================================================== */
@@ -1864,24 +1883,5 @@ a.event-card {
 
   .explore-header .explore-search .search-field {
     background: #fff;
-  }
-}
-
-/* ---------- Keyboard focus ---------- */
-
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid var(--sky);
-  outline-offset: 4px;
-}
-
-/* ---------- Reduced motion ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *:before,
-  *:after {
-    transition-duration: 0s !important;
-    scroll-behavior: auto !important;
   }
 }
