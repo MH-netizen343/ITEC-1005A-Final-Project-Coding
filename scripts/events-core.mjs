@@ -1,6 +1,4 @@
-// Collects events from two sources and returns one normalized, Ottawa-only list:
-//   1. Ticketmaster Discovery API (key: TICKETMASTER_API_KEY)
-//   2. OpenWeb Ninja Real-Time Events API (key: OPENWEBNINJA_API_KEY)
+// Collects events from OpenWeb Ninja Real-Time Events API (key: OPENWEBNINJA_API_KEY) and returns one normalized, Ottawa-only list:
 // Events that have already ended are dropped, so only events that can still be attended remain.
 
 const TIME_ZONE = "America/Toronto";
@@ -142,61 +140,7 @@ function normalize(raw, boundary) {
   };
 }
 
-/* ---------- Provider 1: Ticketmaster ---------- */
-async function ticketmaster(env) {
-  if (!env.TICKETMASTER_API_KEY) return [];
-  const rows = [];
-  const startDateTime = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
-  for (let page = 0; page < 5; page++) {
-    const params = new URLSearchParams({
-      apikey: env.TICKETMASTER_API_KEY,
-      city: "Ottawa",
-      stateCode: "ON",
-      countryCode: "CA",
-      size: "100",
-      page: String(page),
-      sort: "date,asc",
-      includeTBA: "no",
-      startDateTime,
-    });
-    const response = await fetch(`https://app.ticketmaster.com/discovery/v2/events.json?${params}`);
-    if (!response.ok) throw new Error(`Ticketmaster returned ${response.status}`);
-    const data = await response.json();
-    for (const e of data._embedded?.events || []) {
-      const v = e._embedded?.venues?.[0] || {};
-      const start = e.dates?.start || {};
-      const end = e.dates?.end || {};
-      rows.push({
-        id: e.id,
-        name: e.name,
-        date: start.localDate || start.dateTime,
-        endDate: end.localDate,
-        endsAt: toInstant(end.dateTime),
-        venue: [v.name, v.city?.name, v.state?.stateCode || v.state?.name, v.country?.countryCode]
-          .filter(Boolean)
-          .join(", "),
-        city: v.city?.name,
-        region: v.state?.stateCode,
-        country: v.country?.countryCode,
-        host: e.promoter?.name || "Ticketmaster",
-        price: e.priceRanges?.[0]?.min ?? null,
-        image: [...(e.images || [])].sort((a, b) => (b.width || 0) - (a.width || 0))[0]?.url,
-        url: e.url,
-        source: "Ticketmaster",
-        lat: toNumber(v.location?.latitude),
-        lon: toNumber(v.location?.longitude),
-        category: classify(e.name, [
-          e.classifications?.[0]?.segment?.name || "",
-          e.classifications?.[0]?.genre?.name || "",
-        ]),
-      });
-    }
-    if (page + 1 >= (data.page?.totalPages ?? 1)) break;
-  }
-  return rows;
-}
-
-/* ---------- Provider 2: OpenWeb Ninja ---------- */
+/* ---------- Provider: OpenWeb Ninja ---------- */
 async function openWebNinja(env) {
   if (!env.OPENWEBNINJA_API_KEY) return [];
   const params = new URLSearchParams({ query: "events in Ottawa, Ontario, Canada" });
@@ -238,16 +182,10 @@ async function openWebNinja(env) {
 /* ---------- Combine ---------- */
 export async function collectEvents(env = process.env) {
   const tasks = [
-    ["Ticketmaster", () => ticketmaster(env)],
     ["OpenWeb Ninja", () => openWebNinja(env)],
   ];
   const settled = await Promise.allSettled(tasks.map(([, run]) => run()));
   const errors = [];
-  if (!env.TICKETMASTER_API_KEY)
-    errors.push({
-      source: "Ticketmaster",
-      message: "TICKETMASTER_API_KEY is not set, so Ticketmaster was skipped.",
-    });
   if (!env.OPENWEBNINJA_API_KEY)
     errors.push({
       source: "OpenWeb Ninja",
