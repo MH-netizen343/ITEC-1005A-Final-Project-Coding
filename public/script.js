@@ -92,6 +92,16 @@ function syncSearchControls() {
 }
 
 /* ---------- Page switching ---------- */
+document.querySelectorAll(".category-button").forEach(button => {
+  button.addEventListener("click", () => {
+    const selected = button.getAttribute("aria-pressed") === "true";
+
+    button.setAttribute("aria-pressed", String(!selected));
+
+    // Apply your category filter here.
+  });
+});
+
 function openExplore() {
   if (!$("homePage").hidden) {
     $("homePage").hidden = true;
