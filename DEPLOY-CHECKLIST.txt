@@ -4,7 +4,6 @@ CURATED OTTAWA — GITHUB PAGES DEPLOYMENT CHECKLIST
     The workflow must be at exactly  .github/workflows/pages.yml  (folder name starts with a dot).
 [ ] Settings > Pages > Build and deployment > Source: "GitHub Actions".
 [ ] Settings > Secrets and variables > Actions > add:
-      TICKETMASTER_API_KEY   (free key: developer.ticketmaster.com)
       OPENWEBNINJA_API_KEY   (free plan = 50 requests/month; the site checks once a day)
 [ ] Actions tab > "Build events and deploy to GitHub Pages" > Run workflow.
 [ ] When build and deploy are green, open the Pages URL and also <your-site>/events.json.
