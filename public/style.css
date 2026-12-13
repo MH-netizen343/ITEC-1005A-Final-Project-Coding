@@ -1776,6 +1776,11 @@ a.event-card {
   }
 }
 
+button:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 4px;
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
