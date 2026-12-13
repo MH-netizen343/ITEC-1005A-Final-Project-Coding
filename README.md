@@ -19,6 +19,7 @@ Provides basic information about this project and tells Node.js which commands a
 | OpenWeb Ninja Real-Time Events Data | `OPENWEBNINJA_API_KEY` | "events in Ottawa, Ontario, Canada". Free plan is 50 requests/month; the daily schedule uses about 30. |
 
 Photography: Pixabay. Icons: Flaticon. See the site footer for full attributions.
+Code: This site was coded with assistance from ChatGPT and Claude.
 
 ## Known Issues and Limitations
 This site's variety of events is extremely limited as a result of their being very few APIs which publicly provide data about events in the Ottawa area.
