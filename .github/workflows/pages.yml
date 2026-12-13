@@ -27,11 +27,7 @@ jobs:
       - name: Fetch events into public/events.json
         run: node scripts/build-events.mjs
         env:
-          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
           OPENWEBNINJA_API_KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
-          EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
-          EVENTBRITE_ORG_ID: ${{ secrets.EVENTBRITE_ORG_ID }}
-          CITY_OF_OTTAWA_EVENTS_URL: ${{ secrets.CITY_OF_OTTAWA_EVENTS_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
