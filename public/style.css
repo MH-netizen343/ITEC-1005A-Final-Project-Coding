@@ -208,7 +208,24 @@ button {
 }
 
 .search-submit {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 60px;
+  height: 100%;
+  border: 0;
+  background: var(--navy);
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-submit .fi {
+  color: #fff;
+}
+
+.search-submit:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: -5px;
 }
 
 /* ---------- Homepage categories ---------- */
