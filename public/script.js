@@ -273,7 +273,7 @@ function renderFilters() {
     label.append(input, document.createTextNode(c.name));
     wrap.append(label);
   });
-  $("viewMore").textContent = expanded ? "View Less" : "View More";
+  $("viewMore").textContent = expanded ? "View Less" : "View More Categories";
 }
 function activeFilters() {
   return (
