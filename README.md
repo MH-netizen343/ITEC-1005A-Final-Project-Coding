@@ -1,5 +1,4 @@
 # Curated Ottawa — GitHub Pages
-any known issues or limitations. This should be written for someone who has never seen your project — clear, specific, and honest about what works and what doesn't.
 
 This website compiles a list of events occurring in the Ottawa area, and allows users to sort through them using Category, Date, Price, and Proximity filters in order to find specific events. This site targets Ottawa's students; the location filter bases itself off of a list of Ottawa's Colleges and Universities, and the price filter allows users to set a targeted maximum price value, so they can easily browse for in-budget events.
 
@@ -22,5 +21,5 @@ Provides basic information about this project and tells Node.js which commands a
 Photography: Pixabay. Icons: Flaticon. See the site footer for full attributions.
 
 ## Known Issues and Limitations
-
+This site's variety of events is extremely limited as a result of their being very few APIs which publicly provide data about events in the Ottawa area.
 
