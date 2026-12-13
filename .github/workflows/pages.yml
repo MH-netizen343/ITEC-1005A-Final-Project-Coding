@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, master]
   schedule:
-    - cron: "17 10 * * *"
+    - cron: "17 10 * * *" # Daily at 10:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -20,16 +20,45 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
-      - name: Fetch events into public/events.json
+          node-version: 24
+
+      # GitHub Pages artifacts are temporary, so restore the currently published
+      # events.json before attempting an API refresh.
+      - name: Restore previously published events
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: |
+          mkdir -p public
+          REPOSITORY_NAME="${REPOSITORY#*/}"
+          EVENTS_URL="https://${REPOSITORY_OWNER}.github.io/${REPOSITORY_NAME}/events.json"
+
+          if curl --fail --silent --show-error --location --retry 2 --retry-delay 2 "$EVENTS_URL" --output public/events.json; then
+            echo "Restored the currently published events.json."
+          else
+            echo "No previously published events.json could be downloaded."
+            printf '{"events":[],"generatedAt":null}\n' > public/events.json
+          fi
+
+      # Pushes deploy the website without spending an API request.
+      # Scheduled and manually dispatched runs attempt to refresh event data.
+      - name: Refresh events from OpenWeb Ninja
+        if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: node scripts/build-events.mjs
         env:
           OPENWEBNINJA_API_KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
 
@@ -40,5 +69,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
+
