@@ -669,14 +669,7 @@ function init() {
     });
     const input = form.querySelector(".event-search"),
       select = form.querySelector(".institution-select");
-    input.addEventListener("focus", () => {
-      if (!$("homePage").hidden) {
-        draftQuery = input.value;
-        locationChoice = select.value;
-        openExplore();
-        document.querySelector("#explorePage .event-search").focus();
-      }
-    });
+
     input.addEventListener("input", () => {
       draftQuery = input.value;
       document.querySelectorAll(".event-search").forEach((x) => {
