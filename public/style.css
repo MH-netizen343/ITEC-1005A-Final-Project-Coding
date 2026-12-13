@@ -95,7 +95,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--navy);
+  background: var(--sky);
   overflow: hidden;
 }
 
