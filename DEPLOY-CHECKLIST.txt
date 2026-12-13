@@ -1,14 +1,13 @@
 CURATED OTTAWA — GITHUB PAGES DEPLOYMENT CHECKLIST
 
-[ ] Create a GitHub repository (e.g. curated-ottawa) and upload ALL files, including the hidden
-    .github folder (.github/workflows/pages.yml). Keep the folder structure intact.
-[ ] Settings > Pages > Build and deployment > Source: choose "GitHub Actions".
-[ ] Settings > Secrets and variables > Actions > New repository secret. Add:
-      OPENWEBNINJA_API_KEY   (required for events)
-      TICKETMASTER_API_KEY   (recommended: the only source of ticket prices)
-      EVENTBRITE_TOKEN + EVENTBRITE_ORG_ID   (optional)
-      CITY_OF_OTTAWA_EVENTS_URL              (optional)
-[ ] Actions tab > "Build events and deploy to GitHub Pages" > Run workflow (or push to main).
-[ ] Wait for both jobs (build, deploy) to turn green, then open the Pages URL shown in the deploy job.
-[ ] Check https://<you>.github.io/<repo>/events.json lists events.
+[ ] Upload ALL files to a PUBLIC GitHub repository.
+    The workflow must be at exactly  .github/workflows/pages.yml  (folder name starts with a dot).
+[ ] Settings > Pages > Build and deployment > Source: "GitHub Actions".
+[ ] Settings > Secrets and variables > Actions > add:
+      TICKETMASTER_API_KEY   (free key: developer.ticketmaster.com)
+      OPENWEBNINJA_API_KEY   (free plan = 50 requests/month; the site checks once a day)
+[ ] Actions tab > "Build events and deploy to GitHub Pages" > Run workflow.
+[ ] When build and deploy are green, open the Pages URL and also <your-site>/events.json.
+[ ] In the build log, each source prints "ok, N upcoming events". A source with 0 events or a warning
+    names the problem (for example a missing key).
 [ ] Click a few event cards and confirm they open each event's real URL.
