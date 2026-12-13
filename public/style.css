@@ -75,39 +75,44 @@ button {
 /* ---------- Home ---------- */
 .home-hero {
   height: 200px;
-  background: var(--green);
   position: relative;
+  background: var(--navy);
+  overflow: hidden;
 }
 .home-flag {
   position: absolute;
-  left: 0;
   top: 0;
-  width: 400px;
-  height: 200px;
+  right: 0;
+  left: auto;
+  width: 20%;
+  height: 100%;
   object-fit: cover;
+  object-position: right center;
 }
 .home-brand {
-  position: relative;
-  margin-left: 314px;
-  padding-top: 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 20%;
+  height: 100%;
+  margin: 0;
+  padding: 20px 12px 0;
   color: #fff;
+  text-align: center;
 }
 .home-brand h1 {
-  font-size: var(--s5);
-  line-height: 0.95;
-  letter-spacing: -1.3px;
   margin: 0;
-  font-weight: 800;
+  font-size: var(--s5);
+  line-height: 1;
 }
+
 .home-brand h1 span {
-  display: inline-block;
-  margin-left: 74px;
+  margin-left: 0;
 }
+
 .home-brand p {
-  font-size: var(--s0);
-  font-weight: 750;
-  margin: 7px 0 0 28px;
-  white-space: nowrap;
+  margin: 7px 0 0;
+  white-space: normal;
 }
 .home-search-wrap {
   height: 140px;
@@ -346,22 +351,18 @@ button {
 
 /* ---------- Explore header ---------- */
 .explore-header {
+  position: relative;
   height: 140px;
-  background: var(--green);
-  display: flex;
-  align-items: center;
-  padding: 0 34px 0 0;
-}
-.home-nav {
-  height: 140px;
-  width: 150px;
-  flex: 0 0 150px;
   background: var(--navy);
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: #fff;
-  text-decoration: none;
+  padding: 0 15% 0 0;
+  overflow: hidden;
+}
+.home-nav {
+  flex: 0 0 110px;
+  width: 110px;
+  height: 140px;
 }
 .home-nav .fi {
   width: 50px;
@@ -371,43 +372,39 @@ button {
   color: #fff;
 }
 .explore-brand {
+  position: static;
+  flex: 0 0 180px;
+  width: 180px;
   height: 140px;
-  width: 430px;
-  position: relative;
-  flex: 0 0 430px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  overflow: visible;
 }
+
 .explore-brand img {
   position: absolute;
-  left: 0;
   top: 0;
+  right: 0;
+  left: auto;
+  width: 15%;
   height: 100%;
-  width: auto;
-  max-width: none;
+  object-fit: cover;
+  object-position: right center;
 }
 .explore-brand-name {
-  position: absolute;
-  left: 150px;
-  top: 22px;
-  color: #fff;
-  font-size: var(--s4);
-  line-height: 1.02;
-  font-weight: 800;
+  position: static;
+  width: 100%;
   text-align: center;
-  text-shadow: 0 1px 2px #006b5b;
 }
+
 .explore-brand-name span {
   display: inline-block;
   margin-left: 24px;
 }
 .explore-search {
-  width: 800px;
+  width: auto;
   max-width: none;
-  flex: 0 1 800px;
-  height: 80px;
-  margin-left: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
 }
 .explore-intro {
   width: 1049px;
