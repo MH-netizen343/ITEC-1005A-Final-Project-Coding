@@ -343,7 +343,7 @@ button {
 
 /* ---------- Attributions ---------- */
 .attributions {
-  background: var(--green);
+  background: var(--navy);
   color: #fff;
   padding: 20px 60px 28px;
   min-height: 300px;
