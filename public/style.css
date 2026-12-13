@@ -10,7 +10,7 @@
   --shadow: 2px 4px 3px #00000040;
   /* Type scale: 18px base. Desktop = Major Third (1.25). Mobile = Minor Third (1.2). */
   --r: 1.25;
-  --s0: 18px;
+  --s0: 36px;
   --s-1: calc(var(--s0)/var(--r));
   --s-2: calc(var(--s-1)/var(--r));
   --s1: calc(var(--s0) * var(--r));
