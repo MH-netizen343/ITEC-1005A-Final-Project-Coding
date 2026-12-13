@@ -1,4 +1,4 @@
-// Collects events from Open Ottawa, Ticketmaster and OpenWeb Ninja and writes public/events.json.
+// Collects events from OpenWeb Ninja and writes public/events.json.
 // Run by GitHub Actions, or locally: npm run build:events
 import { mkdir, writeFile } from "node:fs/promises";
 import { collectEvents } from "./events-core.mjs";
